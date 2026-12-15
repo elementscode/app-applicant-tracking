@@ -64,9 +64,9 @@ end;
 $$;
 
 insert into users (email, name, role, passwordHash) values
-  ('admin@wrenbolt.test', 'Maya Okafor', 'admin', crypt('applyfold', genSalt('bf', 8))),
-  ('jonas@wrenbolt.test', 'Jonas Lindqvist', 'interviewer', crypt('applyfold', genSalt('bf', 8))),
-  ('priya@wrenbolt.test', 'Priya Raman', 'interviewer', crypt('applyfold', genSalt('bf', 8)));
+  ('admin@wrenbolt.test', 'Maya Okafor', 'admin', crypt('demo', genSalt('bf', 8))),
+  ('jonas@wrenbolt.test', 'Jonas Lindqvist', 'interviewer', crypt('demo', genSalt('bf', 8))),
+  ('priya@wrenbolt.test', 'Priya Raman', 'interviewer', crypt('demo', genSalt('bf', 8)));
 
 insert into jobs (title, team, location, status, question, description) values
   ('Senior Backend Engineer', 'Engineering', 'Remote, US or EU', 'open',

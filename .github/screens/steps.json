@@ -1,7 +1,6 @@
 {
-  "base": "http://localhost:4111",
-  "out": "/Users/cmather/elements/projects/demos/_shots/applicant-tracking",
-  "debugPort": 9411,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
@@ -15,7 +14,7 @@
     },
     {
       "type": "input[name=password]",
-      "text": "applyfold"
+      "text": "demo"
     },
     {
       "click": "button[type=submit]"

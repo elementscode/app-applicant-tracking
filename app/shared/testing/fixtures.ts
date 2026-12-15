@@ -1,7 +1,7 @@
 import { session, File, db } from "@elements/app";
 import { User } from "#app/shared/services/auth";
 
-export const PASSWORD = "applyfold";
+export const PASSWORD = "demo";
 
 export function makeUser(role: "admin" | "interviewer", name = role === "admin" ? "Ada Admin" : "Ivan Interviewer"): User {
   // A random suffix keeps the unique email distinct across test files running at once.

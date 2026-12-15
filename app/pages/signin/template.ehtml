@@ -24,7 +24,7 @@ interface DemoLogin {
 }
 
 // The accounts the demo seed creates. They share one password.
-const DEMO_PASSWORD = "applyfold";
+const DEMO_PASSWORD = "demo";
 
 const DEMO_LOGINS: DemoLogin[] = [
   { id: "admin", name: "Maya Okafor", email: "admin@wrenbolt.test", role: "Admin" },
