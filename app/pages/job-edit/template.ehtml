@@ -48,7 +48,7 @@ function preview(markdown: string): string {
   private editor: Editor = { form: initial, errors: {}, tab: "write", saving: false },
 )>
   <head>
-    <title>{initial.id ? `Edit ${initial.title}` : "New job"} · applyfold</title>
+    <title>{initial.id ? `Edit ${initial.title}` : "New job"} · Applicant Tracking</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

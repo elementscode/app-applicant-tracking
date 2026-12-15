@@ -1,0 +1,72 @@
+{
+  "base": "http://localhost:4111",
+  "out": "/Users/cmather/elements/projects/demos/_shots/applicant-tracking",
+  "debugPort": 9411,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "type": "input[name=email]",
+      "text": "admin@wrenbolt.test"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "applyfold"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "[...document.querySelectorAll('a')].find(a=>a.textContent.trim()==='Senior Backend Engineer').click()"
+    },
+    {
+      "wait": 1800
+    },
+    {
+      "shot": "pipeline"
+    },
+    {
+      "eval": "[...document.querySelectorAll('a')].find(a=>a.textContent.includes('Marcus Chen')).click()"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "candidate"
+    },
+    {
+      "goto": "/hiring"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "jobs"
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 1200
+    },
+    {
+      "eval": "[...document.querySelectorAll('a')].find(a=>a.textContent.includes('Senior Backend Engineer')).click()"
+    },
+    {
+      "wait": 1800
+    },
+    {
+      "shot": "posting"
+    }
+  ]
+}

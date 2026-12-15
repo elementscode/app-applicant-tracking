@@ -161,7 +161,7 @@ function kb(size: number): string {
   private prompt: RejectPromptState = emptyRejectPrompt(),
 )>
   <head>
-    <title>{candidate.name} · applyfold</title>
+    <title>{candidate.name} · Applicant Tracking</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

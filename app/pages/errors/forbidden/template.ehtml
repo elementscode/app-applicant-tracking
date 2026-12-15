@@ -3,7 +3,7 @@ import { Button } from "@elements/ui/button";
 
 <html lang="en" class="page-errors-forbidden" (message: string)>
   <head>
-    <title>Not available · applyfold</title>
+    <title>Not available · Applicant Tracking</title>
   </head>
   <body class="error-page center">
     <main class="error-panel stack">

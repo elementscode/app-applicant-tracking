@@ -43,7 +43,7 @@ const COUNT_COLUMNS: { key: "applied" | "screen" | "interview" | "offer" | "hire
 
 <html lang="en" class="page-hiring" (user: User, jobs: JobSummary[], assigned: AssignedCandidate[])>
   <head>
-    <title>{user.role === "admin" ? "Jobs" : "My candidates"} · applyfold</title>
+    <title>{user.role === "admin" ? "Jobs" : "My candidates"} · Applicant Tracking</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

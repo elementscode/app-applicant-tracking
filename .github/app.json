@@ -1,0 +1,86 @@
+{
+  "app": "applyfold",
+  "slug": "applicant-tracking",
+  "name": "Applicant Tracking",
+  "kind": "applicant tracking system",
+  "lede": "An open source applicant tracking system for a hiring team, with a public careers page, a pipeline board, interviewer scorecards and resume uploads. You customize the applicant tracking system with your AI agent as your hiring needs change.",
+  "features": [
+    {
+      "title": "Careers page",
+      "text": "Visitors see the open roles, read a job posting and apply with their contact details, an answer to the job's question and a PDF resume."
+    },
+    {
+      "title": "Pipeline board",
+      "text": "Each job has a board with the stages Applied, Screen, Interview, Offer, Hired and Rejected. An admin drags a candidate card to the next stage and every open board shows the move."
+    },
+    {
+      "title": "Candidate page",
+      "text": "One page holds the application, the resume preview, the notes and the stage. An admin changes the stage from a menu."
+    },
+    {
+      "title": "Interviewer scorecards",
+      "text": "An interviewer rates skills, communication and ownership, gives a recommendation and writes comments. The card on the board shows the average score."
+    },
+    {
+      "title": "Assigned interviewers",
+      "text": "An admin assigns interviewers to a candidate. An interviewer sees only the candidates assigned to that interviewer."
+    },
+    {
+      "title": "Applicant emails",
+      "text": "A candidate gets a confirmation email after applying. An admin can send a rejection email when a candidate moves to Rejected."
+    }
+  ],
+  "shots": [
+    {
+      "key": "pipeline",
+      "label": "Pipeline",
+      "text": "A job's candidates by stage. Each card shows the candidate's name, the days since applying, the average score and the interviewers."
+    },
+    {
+      "key": "jobs",
+      "label": "Jobs",
+      "text": "Every job with its status and the number of candidates in each stage, with links to the board and the editor."
+    },
+    {
+      "key": "candidate",
+      "label": "Candidate",
+      "text": "One candidate with the application, the resume, the assigned interviewers and each interviewer's scorecard."
+    },
+    {
+      "key": "posting",
+      "label": "Job posting",
+      "text": "The public page for one job, with the description and the Apply now button."
+    }
+  ],
+  "requests": [
+    "Add an offer letter step that emails the candidate a PDF when I move them to Offer.",
+    "Let interviewers book a time slot for each interview, and email the candidate the time.",
+    "Show how many days each candidate has been in their current stage, and mark the ones over a week in red."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "The candidates on a pipeline board update on every open board when an admin moves a card or a new application arrives."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Admin and interviewer accounts, with checks that limit an interviewer to the assigned candidates."
+    },
+    {
+      "title": "File uploads",
+      "text": "The application form sends the PDF resume, and the candidate page previews it."
+    },
+    {
+      "title": "Email",
+      "text": "The application confirmation and the rejection note are email templates."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly to add notes, save scorecards and assign interviewers."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample jobs and candidates, and the build applies each file."
+    }
+  ]
+}

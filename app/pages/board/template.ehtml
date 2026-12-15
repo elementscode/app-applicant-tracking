@@ -139,7 +139,7 @@ function onRejectionSent(cards: LiveView<Card>, prompt: RejectPromptState, at: D
   private prompt: RejectPromptState = emptyRejectPrompt(),
 )>
   <head>
-    <title>{job.title} pipeline · applyfold</title>
+    <title>{job.title} pipeline · Applicant Tracking</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

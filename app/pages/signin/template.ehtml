@@ -52,7 +52,7 @@ function onPick(form: SigninForm, login: DemoLogin) {
   private form: SigninForm = { email: "", password: "", error: "" },
 )>
   <head>
-    <title>Sign in · applyfold</title>
+    <title>Sign in · Applicant Tracking</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

@@ -1,89 +1,33 @@
-![Applicant tracking with a pipeline board, built by Claude Code on Elements: the Senior Backend Engineer pipeline board with candidates across applied, screen, interview, offer, hired and rejected, a new application just arrived, and scorecard averages.](https://elements.dev/demos/01a0f3be-aac0-7295-8f51-ea54afb37bfb/poster?v=5cdfe60df4dd)
+![Applicant Tracking: A job's candidates by stage. Each card shows the candidate's name, the days since applying, the average score and the interviewers.](.github/applicant-tracking.png)
 
-# Build your own applicant tracking system
+# Applicant Tracking
 
-This repo is an finished applicant tracking system, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source applicant tracking system for a hiring team, with a public careers page, a pipeline board, interviewer scorecards and resume uploads. Use the applicant tracking system as it is, or ask an AI agent such as Claude Code for each change your hiring team needs.
 
-A careers page with PDF resume uploads, a drag-and-drop pipeline board for each job, and interview scorecards, all live. The [demo page](https://elements.dev/demos/01a0f3be-aac0-7295-8f51-ea54afb37bfb) has the prompt that built this app. The source is MIT licensed.
+**[Run the applicant tracking system on your machine](https://elements.dev/apps/applicant-tracking)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Careers page.** Visitors see the open roles, read a job posting and apply with their contact details, an answer to the job's question and a PDF resume.
+- **Pipeline board.** Each job has a board with the stages Applied, Screen, Interview, Offer, Hired and Rejected. An admin drags a candidate card to the next stage and every open board shows the move.
+- **Candidate page.** One page holds the application, the resume preview, the notes and the stage. An admin changes the stage from a menu.
+- **Interviewer scorecards.** An interviewer rates skills, communication and ownership, gives a recommendation and writes comments. The card on the board shows the average score.
+- **Assigned interviewers.** An admin assigns interviewers to a candidate. An interviewer sees only the candidates assigned to that interviewer.
+- **Applicant emails.** A candidate gets a confirmation email after applying. An admin can send a rejection email when a candidate moves to Rejected.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the applicant tracking system with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=applyfold&scaffold=demo-applyfold" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This applicant tracking system is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** The candidates on a pipeline board update on every open board when an admin moves a card or a new application arrives.
+- **Sign-in and sessions.** Admin and interviewer accounts, with checks that limit an interviewer to the assigned candidates.
+- **File uploads.** The application form sends the PDF resume, and the candidate page previews it.
+- **Email.** The application confirmation and the rejection note are email templates.
+- **RPC functions.** The browser calls server functions directly to add notes, save scorecards and assign interviewers.
+- **Migrations.** SQL files define the tables and the sample jobs and candidates, and the build applies each file.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=applyfold&scaffold=demo-applyfold" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create applyfold -scaffold=elementscode/demo-applyfold
-cd applyfold
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-applyfold -scaffold=elementscode/demo-applyfold
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## How it's built
-
-Applyfold needed resume uploads, a pipeline board that updates for everyone watching, emails to applicants, and two kinds of hiring accounts. Each of those is a part of Elements, so the agent spent its 17 minutes on the hiring workflow itself.
-
-- **A live pipeline board.** Applications are a LiveTable, one view per job. Dragging a candidate to a new column saves the move, and a database trigger broadcasts every new application and stage change, so each open board updates whether the change came from the careers page, a candidate's page or another board.
-
-- **Resume uploads.** The apply form sends the resume as a file field to an `@rpc` function, which checks that the bytes are a real PDF under 5 MB and stores it. The hiring team previews it on the candidate's page.
-
-- **Server calls as function calls.** Scorecards, notes, interviewer assignments and the job editor call server functions straight from the page with `@rpc`, and validation messages come back to the field they belong to.
-
-- **Email to applicants.** Each application sends a confirmation from an email template. Dragging a candidate to rejected offers a polite rejection email, sent from a second template.
-
-- **Sessions and roles.** Admins see every job and board. An interviewer sees only the candidates assigned to them, and one guard enforces it on every page and server call.
-
-- **Data from SQL files.** Migrations define the schema and seed three accounts, four jobs, 21 candidates and ten scorecards, each candidate with a one-page PDF resume built in SQL. The project server applied each one as soon as it was saved.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

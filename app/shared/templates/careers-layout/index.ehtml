@@ -21,7 +21,7 @@ import { COMPANY } from "#app/shared/services/hiring";
     <footer class="careers-footer">
       <div class="page-shell cluster careers-footer-inner">
         <span>© 2026 {COMPANY}, Inc.</span>
-        <span>Hiring runs on applyfold</span>
+        <span>Hiring runs on Applicant Tracking</span>
       </div>
     </footer>
   </div>
